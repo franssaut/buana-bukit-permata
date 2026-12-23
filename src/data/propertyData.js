@@ -22,6 +22,7 @@ export const MARKETING_INFO = {
   sameAs: [
     "https://www.facebook.com/asetrumahbatam",
     "https://www.instagram.com/asetrumahbatam/",
+    "https://www.youtube.com/@AsetRumahBatam",
   ],
 };
 
