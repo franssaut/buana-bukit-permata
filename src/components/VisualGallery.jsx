@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { GALLERY_ITEMS } from '../data/propertyData';
-import { Image, Eye, Sparkles } from 'lucide-react';
+import { Image as ImageIcon, Eye } from 'lucide-react';
 
 export default function VisualGallery({ onOpenModal }) {
   const [filter, setFilter] = useState('all');
@@ -10,10 +10,10 @@ export default function VisualGallery({ onOpenModal }) {
     : GALLERY_ITEMS.filter(item => item.type === 'image' && item.category === filter);
 
   const categories = [
-    { id: 'all', label: 'Semua Koleksi' },
-    { id: 'facade', label: 'Fasad Unit 36+/72' },
+    { id: 'all', label: 'Semua Foto' },
+    { id: 'facade', label: 'Fasad Tipe 36+(45)/72' },
     { id: 'facility', label: 'Fasilitas & RBA' },
-    { id: 'location', label: 'Denah & Brosur Lokasi' }
+    { id: 'location', label: 'Denah & Akses' },
   ];
 
   return (
@@ -22,14 +22,14 @@ export default function VisualGallery({ onOpenModal }) {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-2">
           <span className="text-xs uppercase tracking-widest text-secondary font-extrabold flex items-center justify-center gap-1.5">
-            <Image className="w-4 h-4 text-secondary" />
-            Galeri Visual & Dokumentasi Resmi
+            <ImageIcon className="w-4 h-4 text-secondary" aria-hidden="true" />
+            Galeri Visual &amp; Dokumentasi Proyek
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-primary tracking-tight">
-            Koleksi Foto & Brosur Proyek
+            Koleksi Foto &amp; Materi Proyek
           </h2>
           <p className="text-sm sm:text-base text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
-            Eksplorasi tampilan visual arsitektur, fasilitas taman bermain, denah kawasan, dan materi promosi Buana Bukit Permata.
+            Lihat tampilan arsitektur unit, foto Ruang Bermain Anak, denah lokasi, dan ringkasan akses Buana Bukit Permata.
           </p>
         </div>
 
@@ -38,6 +38,7 @@ export default function VisualGallery({ onOpenModal }) {
           {categories.map((cat) => (
             <button
               key={cat.id}
+              type="button"
               onClick={() => setFilter(cat.id)}
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
                 filter === cat.id
@@ -55,19 +56,22 @@ export default function VisualGallery({ onOpenModal }) {
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              onClick={() => onOpenModal(item.src, item.title, item.desc)}
+              onClick={() => onOpenModal && onOpenModal(item.src, item.title, item.desc)}
               className="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-surface-variant/40 group cursor-pointer flex flex-col"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-black/5">
                 <img
                   src={item.src}
-                  alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  width={item.width}
+                  height={item.height}
+                  alt={item.alt || item.title}
                   loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <span className="w-10 h-10 rounded-full bg-white/90 text-primary flex items-center justify-center shadow-lg transform scale-75 group-hover:scale-100 transition-transform">
-                    <Eye className="w-5 h-5" />
+                    <Eye className="w-5 h-5" aria-hidden="true" />
                   </span>
                 </div>
               </div>
@@ -81,8 +85,8 @@ export default function VisualGallery({ onOpenModal }) {
                   </p>
                 </div>
                 <div className="mt-3 pt-2 border-t border-surface-variant/30 flex items-center justify-between text-[11px] text-secondary font-bold">
-                  <span>Lihat Detail Resolusi Tinggi</span>
-                  <Eye className="w-3.5 h-3.5" />
+                  <span>Perbesar Foto</span>
+                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                 </div>
               </div>
             </div>

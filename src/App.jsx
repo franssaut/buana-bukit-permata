@@ -15,12 +15,33 @@ import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import ImageModal from './components/ImageModal';
 
-export default function App() {
+import TipeUnitPage from './pages/TipeUnitPage';
+import SimulasiCashPage from './pages/SimulasiCashPage';
+import LokasiBarelangPage from './pages/LokasiBarelangPage';
+import NotFoundPage from './pages/NotFoundPage';
+
+export function normalizeRoute(pathname) {
+  if (!pathname || pathname === '/') return '/';
+  const cleaned = pathname.replace(/index\.html$/i, '').replace(/\/+$/, '') + '/';
+  if (cleaned === '/tipe-36-72/') return '/tipe-36-72/';
+  if (cleaned === '/simulasi-cash-bertahap/') return '/simulasi-cash-bertahap/';
+  if (cleaned === '/lokasi-tembesi-simpang-barelang/') return '/lokasi-tembesi-simpang-barelang/';
+  return '/404';
+}
+
+export default function App({ initialPath }) {
+  const resolvedPath =
+    initialPath !== undefined
+      ? initialPath
+      : typeof window !== 'undefined'
+        ? normalizeRoute(window.location.pathname)
+        : '/';
+
   const [modalData, setModalData] = useState({
     isOpen: false,
     imageSrc: '',
     title: '',
-    desc: ''
+    desc: '',
   });
 
   const handleOpenModal = (imageSrc, title, desc) => {
@@ -28,44 +49,52 @@ export default function App() {
       isOpen: true,
       imageSrc,
       title,
-      desc
+      desc,
     });
   };
 
   const handleCloseModal = () => {
-    setModalData(prev => ({
+    setModalData((prev) => ({
       ...prev,
-      isOpen: false
+      isOpen: false,
     }));
+  };
+
+  const renderPage = () => {
+    switch (resolvedPath) {
+      case '/':
+        return (
+          <>
+            <Hero onOpenModal={handleOpenModal} />
+            <QuickHighlights />
+            <UnitSpecs onOpenModal={handleOpenModal} />
+            <StrategicLocation onOpenModal={handleOpenModal} />
+            <Facilities onOpenModal={handleOpenModal} />
+            <VideoProgress />
+            <VisualGallery onOpenModal={handleOpenModal} />
+            <OfficialPricelist />
+            <KprCalculator />
+            <FAQSection />
+            <ContactBookingForm />
+          </>
+        );
+      case '/tipe-36-72/':
+        return <TipeUnitPage onOpenModal={handleOpenModal} />;
+      case '/simulasi-cash-bertahap/':
+        return <SimulasiCashPage />;
+      case '/lokasi-tembesi-simpang-barelang/':
+        return <LokasiBarelangPage onOpenModal={handleOpenModal} />;
+      default:
+        return <NotFoundPage />;
+    }
   };
 
   return (
     <div className="min-h-screen bg-surface flex flex-col selection:bg-primary-container selection:text-white">
-      {/* Top Fixed Navigation */}
-      <Navbar />
-
-      {/* Main Content Sections */}
-      <main className="flex-1">
-        <Hero onOpenModal={handleOpenModal} />
-        <QuickHighlights />
-        <UnitSpecs onOpenModal={handleOpenModal} />
-        <StrategicLocation onOpenModal={handleOpenModal} />
-        <Facilities onOpenModal={handleOpenModal} />
-        <VideoProgress />
-        <VisualGallery onOpenModal={handleOpenModal} />
-        <OfficialPricelist />
-        <KprCalculator />
-        <FAQSection />
-        <ContactBookingForm />
-      </main>
-
-      {/* Footer */}
+      <Navbar currentPath={resolvedPath} />
+      <main className="flex-1">{renderPage()}</main>
       <Footer />
-
-      {/* Persistent Floating WhatsApp Call to Action */}
       <FloatingWhatsApp />
-
-      {/* Lightbox Modal for High-Resolution Visual Inspection */}
       <ImageModal
         isOpen={modalData.isOpen}
         onClose={handleCloseModal}

@@ -1,27 +1,30 @@
 import React, { useState } from 'react';
-import { MARKETING_INFO, TECHNICAL_SPECS, HIGHLIGHT_SPECS } from '../data/propertyData';
-import { Sparkles, Calendar, FileText, CheckCircle2, Eye, Layers } from 'lucide-react';
+import { MARKETING_INFO, TECHNICAL_SPECS, HIGHLIGHT_SPECS, IMAGES } from '../data/propertyData';
+import SpecIcon from './SpecIcon';
+import { Calendar, FileText, Eye, Layers, ArrowRight } from 'lucide-react';
 
-export default function UnitSpecs({ onOpenModal }) {
+export default function UnitSpecs({ onOpenModal, showDetailLink = true }) {
   const [selectedAngle, setSelectedAngle] = useState(0);
 
   const angleOptions = [
     {
       title: "Tampak Depan",
-      src: "/images/facade-highlight.png",
-      tag: "Fasad Minimalis Modern"
+      ...IMAGES.facadeHighlight,
+      tag: "Fasad Tipe 36+(45)/72",
     },
     {
       title: "Perspektif Sudut",
-      src: "/images/facade-angle.png",
-      tag: "Arsitektur Kontemporer"
+      ...IMAGES.facadeAngle,
+      tag: "Tampak Sudut Unit",
     },
     {
       title: "4 Sudut Pandang",
-      src: "/images/type36-72-specs.png",
-      tag: "Multi-Angle Spesifikasi"
-    }
+      ...IMAGES.typeSpecs,
+      tag: "Multi-Angle Unit",
+    },
   ];
+
+  const active = angleOptions[selectedAngle];
 
   return (
     <section id="spesifikasi-unit" className="w-full py-16 lg:py-24 bg-surface">
@@ -29,15 +32,15 @@ export default function UnitSpecs({ onOpenModal }) {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-2">
           <span className="text-xs uppercase tracking-widest text-secondary font-extrabold flex items-center justify-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-secondary" />
-            Pilihan Cerdas Keluarga Idaman
+            <Layers className="w-4 h-4 text-secondary" aria-hidden="true" />
+            Blok Ruby • Tembesi, Batam
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-primary tracking-tight">
-            Spesifikasi Unit Tipe 36+(45) / 72, 96 & 115.2
+            Spesifikasi Unit Tipe 36+(45) / 72, 96 &amp; 115,2
           </h2>
           <p className="text-sm sm:text-base text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
-            Unit Blok Ruby dengan tata ruang fungsional, pencahayaan alami optimal, dan sirkulasi udara tropis menyejukkan.
-            Harga resmi mulai <strong>Rp 408 Juta</strong> (STB Oktober 2028).
+            Unit Blok Ruby dengan tata ruang fungsional, pencahayaan alami, dan sirkulasi udara tropis. Harga mulai{' '}
+            <strong>Rp 408.000.000</strong> (booking fee Rp 5.000.000), jadwal STB <strong>Oktober 2028</strong>.
           </p>
         </div>
 
@@ -48,42 +51,49 @@ export default function UnitSpecs({ onOpenModal }) {
             <div className="rounded-3xl overflow-hidden shadow-xl bg-surface-container-lowest border border-surface-variant/40 group relative">
               <div className="relative aspect-[4/5] overflow-hidden bg-black/5">
                 <img
-                  src={angleOptions[selectedAngle].src}
-                  alt={angleOptions[selectedAngle].title}
-                  className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500 cursor-pointer"
+                  src={active.src}
+                  width={active.width}
+                  height={active.height}
+                  alt={active.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer"
                   onClick={() =>
+                    onOpenModal &&
                     onOpenModal(
-                      angleOptions[selectedAngle].src,
-                      `Buana Bukit Permata - ${angleOptions[selectedAngle].title}`,
-                      angleOptions[selectedAngle].tag
+                      active.src,
+                      `Buana Bukit Permata - ${active.title}`,
+                      active.tag
                     )
                   }
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-transparent to-transparent flex flex-col justify-end p-6 pointer-events-none">
                   <span className="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-extrabold w-fit mb-2 shadow-sm">
-                    {angleOptions[selectedAngle].tag}
+                    {active.tag}
                   </span>
                   <h3 className="text-2xl font-extrabold text-white">
-                    Tipe 36+ / 72 (6m x 12m)
+                    Tipe 36+(45) / 72 (6m x 12m)
                   </h3>
                   <p className="text-xs text-on-primary-container mt-1">
-                    Denah fleksibel dengan halaman belakang yang dapat dikembangkan sewaktu-waktu (Rumah Tumbuh).
+                    Denah fleksibel dengan sisa halaman belakang yang dapat dikembangkan.
                   </p>
                 </div>
 
                 {/* Click to zoom icon */}
                 <button
+                  type="button"
                   onClick={() =>
+                    onOpenModal &&
                     onOpenModal(
-                      angleOptions[selectedAngle].src,
-                      `Buana Bukit Permata - ${angleOptions[selectedAngle].title}`,
-                      angleOptions[selectedAngle].tag
+                      active.src,
+                      `Buana Bukit Permata - ${active.title}`,
+                      active.tag
                     )
                   }
                   className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md flex items-center justify-center text-white transition-colors"
                   aria-label="Perbesar Gambar"
                 >
-                  <Eye className="w-4 h-4" />
+                  <Eye className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -93,6 +103,7 @@ export default function UnitSpecs({ onOpenModal }) {
               {angleOptions.map((opt, i) => (
                 <button
                   key={i}
+                  type="button"
                   onClick={() => setSelectedAngle(i)}
                   className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all text-center border ${
                     selectedAngle === i
@@ -109,14 +120,14 @@ export default function UnitSpecs({ onOpenModal }) {
             <div className="bg-surface-container-high p-4 rounded-2xl flex items-center justify-between gap-3 border border-surface-variant/40">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
-                  <Calendar className="w-5 h-5" />
+                  <Calendar className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
                   <span className="font-bold text-sm text-primary block leading-tight">
                     Cek Langsung ke Lokasi
                   </span>
                   <span className="text-xs text-on-surface-variant">
-                    Marketing siap dampingi setiap hari
+                    Pendampingan survey bersama Frans
                   </span>
                 </div>
               </div>
@@ -144,9 +155,10 @@ export default function UnitSpecs({ onOpenModal }) {
                       : 'bg-surface-container-lowest text-on-surface'
                   }`}
                 >
-                  <span className={`material-symbols-outlined text-[26px] mb-1 ${spec.highlight ? 'text-secondary' : 'text-primary'}`}>
-                    {spec.icon}
-                  </span>
+                  <SpecIcon
+                    name={spec.icon}
+                    className={`w-6 h-6 mb-1.5 ${spec.highlight ? 'text-secondary' : 'text-primary'}`}
+                  />
                   <span className="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant">
                     {spec.label}
                   </span>
@@ -165,14 +177,14 @@ export default function UnitSpecs({ onOpenModal }) {
               <div className="flex flex-wrap items-center justify-between pb-3 border-b border-surface-variant/40 gap-2">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-secondary/15 flex items-center justify-center text-secondary">
-                    <Layers className="w-4 h-4" />
+                    <Layers className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <h3 className="font-bold text-lg sm:text-xl text-primary">
-                    Kualitas Material Bangunan Cipta Group
+                    Spesifikasi Material Bangunan
                   </h3>
                 </div>
                 <span className="px-3 py-1 bg-surface-container text-primary rounded-full text-xs font-bold">
-                  Standar SNI & Kokoh
+                  Standar SNI
                 </span>
               </div>
 
@@ -186,9 +198,10 @@ export default function UnitSpecs({ onOpenModal }) {
                         : 'bg-surface-container-low/50 hover:bg-surface-container-low'
                     }`}
                   >
-                    <span className={`material-symbols-outlined text-[24px] shrink-0 mt-0.5 ${spec.special ? 'text-secondary font-bold' : 'text-secondary'}`}>
-                      {spec.icon}
-                    </span>
+                    <SpecIcon
+                      name={spec.icon}
+                      className="w-5 h-5 shrink-0 mt-0.5 text-secondary"
+                    />
                     <div>
                       <strong className={`block text-xs sm:text-sm font-bold ${spec.special ? 'text-secondary-fixed-variant' : 'text-primary'}`}>
                         {spec.title}
@@ -205,25 +218,36 @@ export default function UnitSpecs({ onOpenModal }) {
               <div className="p-4 rounded-2xl bg-surface-container flex flex-col sm:flex-row items-center justify-between gap-4 mt-2">
                 <div className="flex items-center gap-3 text-left">
                   <div className="w-9 h-9 rounded-full bg-secondary-container flex items-center justify-center text-secondary shrink-0">
-                    <FileText className="w-4 h-4" />
+                    <FileText className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
                     <span className="font-bold text-sm text-primary block leading-tight">
-                      Butuh Denah Lengkap & Ukuran Kavling?
+                      Butuh Denah Lengkap &amp; Ukuran Kavling?
                     </span>
                     <span className="text-xs text-on-surface-variant">
-                      Dapatkan e-brochure denah resmi Buana Bukit Permata via WhatsApp.
+                      Dapatkan e-brochure denah Buana Bukit Permata via WhatsApp.
                     </span>
                   </div>
                 </div>
-                <a
-                  href={`${MARKETING_INFO.waLink}?text=${encodeURIComponent('Halo Frans, saya minta e-brochure denah dan layout Buana Bukit Permata Tembesi.')}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="whitespace-nowrap px-5 py-2.5 rounded-full bg-secondary text-white font-bold text-xs hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all shadow-sm"
-                >
-                  Minta E-Brochure Denah
-                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  {showDetailLink && (
+                    <a
+                      href="/tipe-36-72/"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-2.5 rounded-full bg-surface-container-lowest text-primary font-bold text-xs border border-primary/20 hover:bg-primary hover:text-white transition-all"
+                    >
+                      <span>Detail Tipe &amp; Hook</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                  <a
+                    href={`${MARKETING_INFO.waLink}?text=${encodeURIComponent('Halo Frans, saya minta e-brochure denah dan layout Buana Bukit Permata Tembesi.')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="whitespace-nowrap px-5 py-2.5 rounded-full bg-secondary text-white font-bold text-xs hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all shadow-sm"
+                  >
+                    Minta E-Brochure Denah
+                  </a>
+                </div>
               </div>
             </div>
           </div>

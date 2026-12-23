@@ -1,6 +1,7 @@
 import React from 'react';
-import { MARKETING_INFO, HIGHLIGHT_SPECS } from '../data/propertyData';
-import { MessageCircle, Calculator, CheckCircle2, MapPin, Sparkles, Eye } from 'lucide-react';
+import { MARKETING_INFO, HIGHLIGHT_SPECS, IMAGES } from '../data/propertyData';
+import SpecIcon from './SpecIcon';
+import { MessageCircle, Calculator, CheckCircle2, MapPin, Eye, Calendar } from 'lucide-react';
 
 export default function Hero({ onOpenModal }) {
   return (
@@ -16,33 +17,37 @@ export default function Hero({ onOpenModal }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Text Column */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Trust Badges */}
+            {/* Factual Badges */}
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold shadow-sm">
-                <CheckCircle2 className="w-3.5 h-3.5 text-secondary-fixed-variant" />
-                Developer Terpercaya: CIPTA GROUP
+                <CheckCircle2 className="w-3.5 h-3.5 text-secondary-fixed-variant" aria-hidden="true" />
+                Pengembang: Cipta Group
               </span>
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-secondary text-white text-xs font-extrabold shadow-sm">
-                <Sparkles className="w-3.5 h-3.5" />
-                Cash Bertahap s/d 60x
+                <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
+                Cash Bertahap 60x
               </span>
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-white backdrop-blur-md text-xs font-semibold">
-                <MapPin className="w-3.5 h-3.5 text-secondary-fixed" />
-                Tembesi — Batu Aji, Batam
+                <MapPin className="w-3.5 h-3.5 text-secondary-fixed" aria-hidden="true" />
+                Tembesi — Sagulung, Batam
               </span>
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-tertiary-container text-tertiary-fixed text-xs font-semibold">
-                Tipe 36+(45) / 72 Best Seller
+                Tipe 36+(45)/72 &amp; Hook
               </span>
             </div>
 
-            {/* Main Headline */}
+            {/* Main Headline (single H1 per page) */}
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                Hunian Modern Minimalis di{' '}
-                <span className="text-secondary-fixed drop-shadow-sm">Lokasi Emas</span> Tembesi — Batu Aji, Batam
+                Rumah Modern Minimalis{' '}
+                <span className="text-secondary-fixed drop-shadow-sm">1 Menit ke Simpang Barelang</span>, Tembesi — Batam
               </h1>
               <p className="text-base sm:text-lg text-on-primary-container font-normal leading-relaxed max-w-2xl">
-                Persembahan mahakarya <strong>Cipta Group</strong> di Blok Ruby. Harga resmi mulai <strong>Rp 408 Juta</strong> (Booking fee Rp 5 Jt) dengan cicilan <strong>Cash Bertahap 60x (Rp 6,7 Jt/bln)</strong> atau KPR Indent Diskon 10% Bebas Biaya Surat & Akad.
+                Buana Bukit Permata Blok Ruby dikembangkan oleh <strong>Cipta Group</strong> (PT Buana Cipta Propertindo),
+                berjarak sekitar 2 menit ke Top 100 Tembesi dan Pasar SP Plaza. Harga mulai <strong>Rp 408.000.000</strong>{' '}
+                (booking fee <strong>Rp 5.000.000</strong>, sisa <strong>Rp 403.000.000</strong>), cash bertahap 60x{' '}
+                <strong>Rp 6.716.667/bulan</strong>, atau KPR indent diskon 10%. STB Oktober 2028. Dipasarkan oleh{' '}
+                <strong>Frans Rumah Batam</strong>.
               </p>
             </div>
 
@@ -57,13 +62,14 @@ export default function Hero({ onOpenModal }) {
                       : 'bg-surface-container-lowest text-on-surface'
                   }`}
                 >
-                  <span className={`material-symbols-outlined text-[28px] mb-1 ${spec.highlight ? 'text-secondary' : 'text-primary'}`}>
-                    {spec.icon}
-                  </span>
+                  <SpecIcon
+                    name={spec.icon}
+                    className={`w-6 h-6 mb-1.5 ${spec.highlight ? 'text-secondary' : 'text-primary'}`}
+                  />
                   <span className="text-[10px] uppercase font-bold tracking-wider text-on-surface-variant">
                     {spec.label}
                   </span>
-                  <span className="text-base font-bold text-primary leading-tight mt-0.5">
+                  <span className="text-sm sm:text-base font-bold text-primary leading-tight mt-0.5">
                     {spec.value}
                   </span>
                   <span className={`text-[10px] mt-0.5 font-medium ${spec.highlight ? 'text-secondary font-bold' : 'text-on-surface-variant'}`}>
@@ -76,20 +82,20 @@ export default function Hero({ onOpenModal }) {
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
-                href={`${MARKETING_INFO.waLink}?text=${encodeURIComponent('Halo Frans, saya tertarik dan ingin konsultasi mengenai unit rumah Buana Bukit Permata Tembesi.')}`}
+                href={`${MARKETING_INFO.waLink}?text=${encodeURIComponent('Halo Frans, saya tertarik dan ingin konsultasi mengenai unit Buana Bukit Permata Blok Ruby, Tembesi.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed font-bold text-sm shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5"
               >
-                <MessageCircle className="w-5 h-5" />
+                <MessageCircle className="w-5 h-5" aria-hidden="true" />
                 <span>Konsultasi WhatsApp (Frans)</span>
               </a>
               <a
-                href="#kpr-simulator"
+                href="/simulasi-cash-bertahap/"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-surface-container-lowest text-primary hover:bg-surface-container font-semibold text-sm shadow-md transition-all"
               >
-                <Calculator className="w-5 h-5" />
-                <span>Simulasi KPR & Brosur</span>
+                <Calculator className="w-5 h-5" aria-hidden="true" />
+                <span>Simulasi Cash Bertahap 60x</span>
               </a>
             </div>
           </div>
@@ -97,21 +103,27 @@ export default function Hero({ onOpenModal }) {
           {/* Right Visual Showcase Card */}
           <div className="lg:col-span-5 relative mt-6 lg:mt-0">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Main Showcase Image */}
+              {/* Main Showcase Image (LCP — eager + high fetchPriority) */}
               <div
                 onClick={() =>
+                  onOpenModal &&
                   onOpenModal(
-                    '/images/facade-highlight.png',
-                    'Fasad Buana Bukit Permata Type 36+/72',
-                    'Desain minimalis tropis modern persembahan Cipta Group Batam.'
+                    IMAGES.facadeHighlight.src,
+                    'Fasad Buana Bukit Permata Tipe 36+(45)/72',
+                    'Tampilan depan unit Tipe 36+(45)/72 Blok Ruby, Tembesi, Batam.'
                   )
                 }
                 className="rounded-3xl overflow-hidden shadow-2xl bg-surface-container-lowest border-2 border-white/20 group cursor-pointer relative"
               >
                 <div className="relative aspect-[3/4] sm:aspect-[4/5] overflow-hidden">
                   <img
-                    src="/images/facade-highlight.png"
-                    alt="Fasad Buana Bukit Permata Type 36/72 Cipta Group Batam"
+                    src={IMAGES.facadeHighlight.src}
+                    width={IMAGES.facadeHighlight.width}
+                    height={IMAGES.facadeHighlight.height}
+                    alt={IMAGES.facadeHighlight.alt}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-black/20" />
@@ -119,26 +131,27 @@ export default function Hero({ onOpenModal }) {
                   {/* Top Badges */}
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
                     <span className="px-3 py-1 rounded-full bg-primary-container/90 text-white text-[11px] font-bold backdrop-blur-md uppercase tracking-wider shadow-sm">
-                      Official Masterpiece
+                      Blok Ruby • Tembesi
                     </span>
                     <button
+                      type="button"
                       className="w-8 h-8 rounded-full bg-white/25 hover:bg-white/40 backdrop-blur-md flex items-center justify-center text-white transition-colors"
-                      title="Klik untuk memperbesar"
+                      aria-label="Perbesar foto fasad"
                     >
-                      <Eye className="w-4 h-4" />
+                      <Eye className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
 
                   {/* Bottom Captions */}
                   <div className="absolute bottom-4 left-4 right-4 text-white">
                     <span className="text-xs uppercase tracking-wider text-secondary-fixed block font-bold mb-0.5">
-                      Tipe Eksklusif Best Seller
+                      Tipe 36+(45)/72 Standar
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-bold leading-snug">
-                      Cluster Buana Bukit Permata
-                    </h3>
+                    <h2 className="text-xl sm:text-2xl font-bold leading-snug">
+                      Buana Bukit Permata
+                    </h2>
                     <p className="text-xs text-inverse-on-surface opacity-90 mt-1">
-                      Desain fasad minimalis tropis dengan batu alam aksen vertikal & carport cor beton.
+                      Fasad minimalis dengan aksen dinding vertikal, 2 kamar tidur, dapur, dan carport cor beton.
                     </p>
                   </div>
                 </div>
@@ -147,30 +160,35 @@ export default function Hero({ onOpenModal }) {
               {/* Floating Highlight Pill */}
               <div
                 onClick={() =>
+                  onOpenModal &&
                   onOpenModal(
-                    '/images/type36-72-specs.png',
-                    'Highlight Unit Type 36+/72',
-                    '4 Sudut Pandang dan Denah Unit Buana Bukit Permata.'
+                    IMAGES.typeSpecs.src,
+                    '4 Sudut Pandang Tipe 36+(45)/72',
+                    'Tampilan depan dan samping unit Buana Bukit Permata Blok Ruby.'
                   )
                 }
                 className="hidden sm:flex absolute -bottom-6 -left-6 p-3 bg-surface-container-lowest rounded-2xl shadow-2xl items-center gap-3 max-w-xs border border-surface-variant/40 cursor-pointer hover:shadow-xl transition-all"
               >
                 <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 bg-surface-container">
                   <img
-                    src="/images/type36-72-specs.png"
-                    alt="Highlight Unit Type 36/72"
+                    src={IMAGES.typeSpecs.src}
+                    width={IMAGES.typeSpecs.width}
+                    height={IMAGES.typeSpecs.height}
+                    alt={IMAGES.typeSpecs.alt}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="flex flex-col">
                   <span className="text-[11px] uppercase text-secondary font-extrabold tracking-wider">
-                    Booking Cepat
+                    Booking Rp 5 Juta
                   </span>
                   <span className="text-sm font-bold text-primary leading-tight">
-                    Cicilan Ringan s/d 60x
+                    Cash Bertahap 60x
                   </span>
                   <span className="text-[11px] text-on-surface-variant">
-                    Kavling pilihan terbatas di Tembesi
+                    Rp 6.716.667/bln • STB Okt 2028
                   </span>
                 </div>
               </div>

@@ -1,50 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { MARKETING_INFO } from '../data/propertyData';
-import { Phone, MessageCircle, Menu, X, Home, MapPin, Sparkles, Video, Calculator, Calendar, Receipt, HelpCircle } from 'lucide-react';
+import { Phone, MessageCircle, Menu, X, Home, MapPin, Calculator, Receipt, Building2 } from 'lucide-react';
 
-export default function Navbar() {
+export default function Navbar({ currentPath = '/' }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('beranda');
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-
-      // Check section in view
-      const sections = ['beranda', 'spesifikasi-unit', 'lokasi-akses', 'fasilitas', 'video-progress', 'daftar-harga', 'kpr-simulator', 'faq', 'kontak-booking'];
-      const scrollPos = window.scrollY + 120;
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
-        }
-      }
+      setIsScrolled(window.scrollY > 20);
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { id: 'beranda', label: 'Beranda', href: '#beranda', icon: Home },
-    { id: 'spesifikasi-unit', label: 'Tipe Rumah', href: '#spesifikasi-unit', icon: Home },
-    { id: 'lokasi-akses', label: 'Lokasi Strategis', href: '#lokasi-akses', icon: MapPin },
-    { id: 'fasilitas', label: 'Fasilitas & RBA', href: '#fasilitas', icon: Sparkles },
-    { id: 'video-progress', label: 'Video Progres', href: '#video-progress', icon: Video },
-    { id: 'daftar-harga', label: 'Daftar Harga', href: '#daftar-harga', icon: Receipt },
-    { id: 'kpr-simulator', label: 'Simulasi Bayar', href: '#kpr-simulator', icon: Calculator },
-    { id: 'faq', label: 'FAQ', href: '#faq', icon: HelpCircle },
-    { id: 'kontak-booking', label: 'Survey Lokasi', href: '#kontak-booking', icon: Calendar },
+    { id: '/', label: 'Beranda', href: '/', icon: Home },
+    { id: '/tipe-36-72/', label: 'Tipe 36+/72', href: '/tipe-36-72/', icon: Building2 },
+    { id: '/simulasi-cash-bertahap/', label: 'Simulasi 60x', href: '/simulasi-cash-bertahap/', icon: Calculator },
+    { id: '/lokasi-tembesi-simpang-barelang/', label: 'Lokasi', href: '/lokasi-tembesi-simpang-barelang/', icon: MapPin },
+    { id: 'harga', label: 'Daftar Harga', href: currentPath === '/' ? '#daftar-harga' : '/#daftar-harga', icon: Receipt },
   ];
 
   const handleLinkClick = () => {
@@ -61,24 +36,27 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand Logo & Tagline */}
-        <a href="#beranda" className="flex items-center gap-3 group">
+        <a href="/" className="flex items-center gap-3 group">
           <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-            <span className="material-symbols-outlined text-white text-[22px]">apartment</span>
+            <Building2 className="w-5 h-5 text-white" aria-hidden="true" />
           </div>
           <div className="flex flex-col">
             <span className="font-bold text-lg sm:text-xl text-primary tracking-tight leading-tight group-hover:text-primary-container transition-colors">
               Buana Bukit Permata
             </span>
             <span className="text-[11px] uppercase tracking-wider text-secondary font-bold leading-none">
-              by CIPTA GROUP
+              Cipta Group • Tembesi Batam
             </span>
           </div>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-1 bg-surface-container/60 p-1 rounded-full border border-surface-variant/40">
+        <nav
+          aria-label="Navigasi utama"
+          className="hidden lg:flex items-center gap-1 bg-surface-container/60 p-1 rounded-full border border-surface-variant/40"
+        >
           {navLinks.map((link) => {
-            const isActive = activeSection === link.id;
+            const isActive = currentPath === link.id;
             return (
               <a
                 key={link.id}
@@ -95,18 +73,17 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right Action: Marketing Contact Call/WA & Mobile Toggle */}
+        {/* Right Action: Contact WA & Mobile Toggle */}
         <div className="flex items-center gap-2 sm:gap-3">
           <a
-            href={MARKETING_INFO.waLink}
+            href={`${MARKETING_INFO.waLink}?text=${encodeURIComponent('Halo Frans, saya ingin konsultasi mengenai Buana Bukit Permata Tembesi.')}`}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container hover:bg-secondary hover:text-white font-semibold text-xs sm:text-sm shadow-sm hover:shadow-md transition-all duration-200"
           >
-            <Phone className="w-4 h-4 text-secondary-fixed-variant" />
+            <Phone className="w-4 h-4" aria-hidden="true" />
             <span>
-              Marketing:{' '}
-              <strong className="underline underline-offset-2">0823-9105-9216</strong> ({MARKETING_INFO.name})
+              Frans: <strong className="underline underline-offset-2">{MARKETING_INFO.phone}</strong>
             </span>
           </a>
 
@@ -116,29 +93,31 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             className="sm:hidden flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container shadow-sm"
-            aria-label="Chat WhatsApp Marketing"
+            aria-label="Chat WhatsApp Frans Rumah Batam"
           >
-            <MessageCircle className="w-4 h-4" />
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
           </a>
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors"
-            aria-label="Buka Menu"
+            className="lg:hidden w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors"
+            aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-surface-container-lowest border-b border-surface-variant shadow-xl animate-in slide-in-from-top-2 duration-200">
+        <div className="lg:hidden bg-surface-container-lowest border-b border-surface-variant shadow-xl">
           <div className="max-w-7xl mx-auto px-4 pt-3 pb-6 space-y-1">
             {navLinks.map((link) => {
               const Icon = link.icon;
-              const isActive = activeSection === link.id;
+              const isActive = currentPath === link.id;
               return (
                 <a
                   key={link.id}
@@ -150,7 +129,7 @@ export default function Navbar() {
                       : 'text-on-surface hover:bg-surface-container-low'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-4 h-4" aria-hidden="true" />
                   <span>{link.label}</span>
                 </a>
               );
@@ -159,16 +138,16 @@ export default function Navbar() {
             {/* Mobile Contact Quick Card */}
             <div className="pt-3 border-t border-surface-variant/40 mt-3 space-y-2">
               <div className="p-3 bg-surface-container-low rounded-xl">
-                <p className="text-xs text-on-surface-variant font-medium">Official Marketing Frans:</p>
+                <p className="text-xs text-on-surface-variant font-medium">{MARKETING_INFO.brand} (konsultan properti):</p>
                 <div className="flex items-center justify-between mt-1">
-                  <span className="font-bold text-primary text-sm">0823-9105-9216</span>
+                  <span className="font-bold text-primary text-sm">{MARKETING_INFO.phone}</span>
                   <a
                     href={MARKETING_INFO.waLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-1 bg-secondary text-white text-xs font-semibold rounded-lg shadow-sm"
                   >
-                    Chat Sekarang
+                    Chat WhatsApp
                   </a>
                 </div>
               </div>

@@ -1,26 +1,58 @@
+export const SITE_URL = "https://www.buanabukitpermata.web.id";
+
+export const LASTMOD_DATE = "2026-12-23";
+
 export const MARKETING_INFO = {
+  brand: "Frans Rumah Batam",
   name: "Frans",
-  role: "Official Marketing Executive",
-  company: "Cipta Group Batam",
+  role: "Konsultan Properti — Frans Rumah Batam",
+  company: "Dipasarkan oleh Frans Rumah Batam",
+  developer: "Cipta Group (PT Buana Cipta Propertindo)",
   phone: "0823-9105-9216",
   phoneRaw: "6282391059216",
+  phoneIntl: "+6282391059216",
   waLink: "https://wa.me/6282391059216",
-  location: "Kompleks Buana Bukit Permata, Tembesi / Sagulung, Batam, Kepulauan Riau",
-  workingHours: "Setiap Hari: 08:30 - 18:00 WIB"
+  location: "Kompleks Buana Bukit Permata, Jl. Trans Barelang / Jl. Letjen Suprapto, Tembesi, Sagulung, Batam 29439, Kepulauan Riau",
+  shortLocation: "Tembesi, Sagulung, Batam",
+  workingHours: "Setiap Hari: 08:30 - 18:00 WIB",
+  coordinates: {
+    lat: 1.0333,
+    lng: 104.0167,
+  },
+  sameAs: [
+    "https://www.facebook.com/asetrumahbatam",
+    "https://www.instagram.com/asetrumahbatam/",
+  ],
 };
 
-export const OFFICIAL_PRICELIST = [
+export const PARTNER_LINKS = [
+  {
+    label: "Panduan kawasan Kabil, Batu Aji, dan Sagulung",
+    href: "https://asetrumahbatam.web.id/blog/panduan-kawasan-batam-kabil-vs-batu-aji-vs-sagulung",
+    desc: "Bandingkan keunggulan lokasi, akses jalan, dan karakter tiap kawasan sebelum memilih rumah di Batam.",
+  },
+  {
+    label: "Lihat Buana Bukit Permata di katalog Aset Rumah Batam",
+    href: "https://asetrumahbatam.web.id/properti/buana-bukit-permata-tipe-36-45-72",
+    desc: "Cek profil listing Buana Bukit Permata Tipe 36+(45)/72 bersama pilihan properti Batam lainnya.",
+  },
+];
+
+export const PRICELIST_UNITS = [
   {
     id: "standart-72",
-    type: "36+(45)/72 - Standart",
-    typeShort: "Type 36+(45)/72 Standart",
+    type: "36+(45)/72 - Standar",
+    typeShort: "Tipe 36+(45)/72 Standar",
     block: "Ruby No. 41 s/d 49 & No. 52 s/d 56",
     landArea: "72 m² (6m x 12m)",
-    buildingArea: "36+ (45) m²",
+    landAreaNum: 72,
+    buildingArea: "36+(45) m²",
+    buildingAreaNum: 45,
     position: "Standar",
     price: 408000000,
     bookingFee: 5000000,
-    discountKpr: 40800000, // 10%
+    remainingAfterBooking: 403000000,
+    discountKpr: 40300000,
     kprValue: 362700000,
     kprInstallments: {
       year5: 7488424,
@@ -29,19 +61,22 @@ export const OFFICIAL_PRICELIST = [
     },
     cashBertahap60x: 6716667,
     stb: "Oktober 2028",
-    popular: true
+    popular: true,
   },
   {
     id: "hook-96",
     type: "36+(45)/96 - Hook",
-    typeShort: "Type 36+(45)/96 Hook",
+    typeShort: "Tipe 36+(45)/96 Hook",
     block: "Ruby No. 50",
     landArea: "96 m²",
-    buildingArea: "36+ (45) m²",
-    position: "Hook (Posisi Sudut)",
+    landAreaNum: 96,
+    buildingArea: "36+(45) m²",
+    buildingAreaNum: 45,
+    position: "Hook (Sudut)",
     price: 506000000,
     bookingFee: 5000000,
-    discountKpr: 50600000, // 10%
+    remainingAfterBooking: 501000000,
+    discountKpr: 50100000,
     kprValue: 450900000,
     kprInstallments: {
       year5: 9309430,
@@ -50,19 +85,22 @@ export const OFFICIAL_PRICELIST = [
     },
     cashBertahap60x: 8350000,
     stb: "Oktober 2028",
-    popular: false
+    popular: false,
   },
   {
     id: "hook-115",
-    type: "36+(45)/115.2 - Hook",
-    typeShort: "Type 36+(45)/115.2 Hook",
+    type: "36+(45)/115,2 - Hook",
+    typeShort: "Tipe 36+(45)/115,2 Hook",
     block: "Ruby No. 51",
-    landArea: "115.2 m²",
-    buildingArea: "36+ (45) m²",
+    landArea: "115,2 m²",
+    landAreaNum: 115.2,
+    buildingArea: "36+(45) m²",
+    buildingAreaNum: 45,
     position: "Hook Ekstra Luas",
     price: 534500000,
     bookingFee: 5000000,
-    discountKpr: 53450000, // 10%
+    remainingAfterBooking: 529500000,
+    discountKpr: 52950000,
     kprValue: 476550000,
     kprInstallments: {
       year5: 9839008,
@@ -71,222 +109,309 @@ export const OFFICIAL_PRICELIST = [
     },
     cashBertahap60x: 8825000,
     stb: "Oktober 2028",
-    popular: false
-  }
+    popular: false,
+  },
 ];
 
 export const PROMO_DETAILS = {
   kprPromos: [
-    "Diskon 10% dari Harga Jual (KPR Indent / Ekspress)",
+    "Diskon 10% untuk KPR Indent / Ekspress (potongan sesuai tabel harga pengembang)",
     "Free Akte Jual Beli (AJB)",
     "Free Sertifikat Hak Guna Bangunan (SHGB)",
     "Free Biaya Perolehan Hak Tanah dan Bangunan (BPHTB)",
-    "Free Biaya Akad Kredit"
+    "Free Biaya Akad Kredit",
   ],
   cashBertahapPromos: [
-    "Cicilan Flat Langsung ke Developer Cipta Group 60 Kali",
-    "Tanpa BI Checking & Bunga Bank 0%",
-    "Booking Fee hanya Rp 5.000.000 (Langsung Mengurangi Pokok)",
-    "Biaya Surat-surat ditanggung pembeli"
+    "Cicilan flat langsung ke pengembang hingga 60 kali (5 tahun)",
+    "Tanpa BI checking & tanpa bunga bank",
+    "Booking fee Rp 5.000.000 (mengurangi pokok pembayaran)",
+    "Catatan: pada skema cash bertahap tidak ada free surat-surat; biaya surat ditanggung pembeli",
   ],
   paymentTerms: [
-    "Booking Fee yang disetor tidak dapat diambil kembali.",
-    "Pembayaran angsuran 1 (pertama) dilakukan 2 (dua) minggu setelah Booking Fee.",
-    "Apabila dalam 2 minggu tidak dapat dilakukan penandatanganan perjanjian dan pembayaran angsuran, maka pembelian rumah dianggap batal dan booking fee hangus.",
-    "Suku bunga KPR pada tabel ilustrasi 7.5%, selisih uang muka dilunasi sebelum akad KPR.",
-    "Keterlambatan pembayaran dikenakan denda 0.5% per hari dari nilai angsuran per bulan.",
+    "Booking fee yang disetor tidak dapat diambil kembali.",
+    "Pembayaran angsuran ke-1 dilakukan 2 (dua) minggu setelah booking fee.",
+    "Apabila dalam 2 minggu tidak dilakukan penandatanganan perjanjian dan pembayaran angsuran, pembelian dianggap batal dan booking fee hangus.",
+    "Suku bunga KPR pada tabel ilustrasi 7,5% per tahun sebagai simulasi; suku bunga dapat berubah sesuai ketentuan bank pemberi KPR.",
+    "Selisih uang muka KPR harus dilunasi sebelum jadwal akad KPR.",
+    "Keterlambatan pembayaran dikenakan denda 0,5% per hari dari nilai angsuran per bulan.",
     "Penukaran atau pindah blok kavling dikenakan biaya administrasi 5% dari harga jual.",
-    "Transaksi pembelian dianggap sah apabila melalui proses Kasir & dikeluarkan kwitansi asli PT Buana Cipta Propertindo (Cipta Group)."
-  ]
+    "Transaksi pembelian dianggap sah apabila melalui proses kasir dan diterbitkan kwitansi asli PT Buana Cipta Propertindo (Cipta Group).",
+  ],
 };
 
 export const PROPERTY_SPECS = {
   name: "Buana Bukit Permata",
   cluster: "Blok Ruby (No. 41 s/d 56)",
-  type: "Type 36+(45) / 72, 96, 115.2",
-  developer: "CIPTA GROUP (PT Buana Cipta Propertindo)",
-  buildingArea: "36+ (45) m²",
-  landArea: "72 m² s/d 115.2 m²",
+  type: "Tipe 36+(45) / 72, 96, dan 115,2",
+  developer: "Cipta Group (PT Buana Cipta Propertindo)",
+  buildingArea: "36+(45) m²",
+  landArea: "72 m² s/d 115,2 m²",
   bedrooms: 2,
   bathrooms: 1,
-  kitchen: "1 Dapur (Meja Dapur & Sink Siap Pakai)",
+  kitchen: "1 Dapur (Meja Dapur & Sink)",
   carport: "1 Mobil + Motor (Cor Beton)",
-  certificate: "Sertifikat Hak Guna Bangunan (SHGB) & PBG/IMB Resmi",
+  certificate: "SHGB & PBG/IMB sesuai ketentuan proyek",
   stb: "Oktober 2028",
   priceStartingFrom: 408000000,
   bookingFee: 5000000,
+  remainingStartingFrom: 403000000,
   cashBertahapMonthlyStart: 6716667,
   kprMonthlyStart: 3443268,
 };
 
 export const HIGHLIGHT_SPECS = [
-  { icon: "square_foot", label: "Luas Bangunan", value: "36+(45) m²", sub: "Pengembangan Maksimal" },
-  { icon: "aspect_ratio", label: "Luas Tanah", value: "72 - 115.2 m²", sub: "Pilihan Standar & Hook" },
+  { icon: "ruler", label: "Luas Bangunan", value: "36+(45) m²", sub: "Tipe 36+" },
+  { icon: "maximize", label: "Luas Tanah", value: "72 - 115,2 m²", sub: "Standar & Hook" },
   { icon: "bed", label: "Kamar Tidur", value: "2 Kamar", sub: "Pencahayaan Alami" },
-  { icon: "shower", label: "Kamar Mandi", value: "1 Kamar", sub: "Sanitair Modern" },
-  { icon: "countertops", label: "Dapur Rumah", value: "1 Dapur", sub: "Sudah Siap Pakai", highlight: true },
+  { icon: "bath", label: "Kamar Mandi", value: "1 Kamar", sub: "Kloset Duduk" },
+  { icon: "cooking", label: "Dapur", value: "1 Dapur", sub: "Meja & Sink", highlight: true },
 ];
 
 export const TECHNICAL_SPECS = [
   {
-    icon: "foundation",
+    icon: "layers",
     title: "Struktur & Pondasi",
-    desc: "Beton bertulang kokoh standar SNI tahan gempa & pondasi tapak batu kali."
+    desc: "Beton bertulang sesuai standar bangunan dan pondasi tapak batu kali.",
   },
   {
-    icon: "apartment",
+    icon: "brick",
     title: "Dinding Rumah",
-    desc: "Bata presisi diplester dan diaci halus, finishing cat weather-resistant ramah cuaca tropis luar-dalam."
+    desc: "Bata diplester dan diaci rapi, dengan cat tahan cuaca untuk area luar dan dalam.",
   },
   {
-    icon: "roofing",
+    icon: "home",
     title: "Rangka Atap & Plafon",
-    desc: "Baja ringan galvanis anti-karat dengan penutup genteng metal/spandek modern serta plafon gypsum rapi."
+    desc: "Baja ringan galvanis dengan penutup genteng metal/spandek serta plafon gypsum.",
   },
   {
-    icon: "door_front",
+    icon: "door",
     title: "Pintu & Kusen",
-    desc: "Kusen aluminium powder coating anti-rayap, daun pintu panel fabrikasi kontemporer & kaca bening aksen estetik."
+    desc: "Kusen aluminium tahan rayap, daun pintu panel fabrikasi, dan bukaan kaca.",
   },
   {
-    icon: "grid_view",
+    icon: "grid",
     title: "Lantai Ruangan",
-    desc: "Keramik elegan 40x40 cm pada ruang tamu, ruang keluarga & kamar; keramik antislip bermotif pada kamar mandi."
+    desc: "Keramik 40x40 cm pada ruang utama dan keramik antislip pada kamar mandi.",
   },
   {
-    icon: "bolt",
-    title: "Instalasi Listrik & Sanitasi",
-    desc: "Listrik PLN instalasi tertanam, suplai air bersih resmi Batam, kloset duduk hemat air, & bak kontrol septic tank terencana."
+    icon: "zap",
+    title: "Listrik & Sanitasi",
+    desc: "Instalasi listrik PLN standar, suplai air bersih Batam, kloset duduk, dan bak kontrol.",
   },
   {
-    icon: "countertops",
+    icon: "cooking",
     title: "Area Dapur (Sudah Ada Meja Dapur)",
-    desc: "Sudah dilengkapi meja beton lapis keramik siap pakai, bak cuci piring (sink) stainless steel, dan kran air bersih — tanpa perlu biaya renovasi dapur tambahan!",
-    special: true
+    desc: "Dilengkapi meja beton lapis keramik, bak cuci piring (sink), dan instalasi air bersih sehingga mengurangi biaya renovasi dapur.",
+    special: true,
   },
   {
-    icon: "garage",
+    icon: "car",
     title: "Carport & Halaman",
-    desc: "Carport cor beton kapasitas 1 mobil keluarga & motor, plus halaman depan asri dan ruang terbuka belakang untuk rumah tumbuh."
-  }
+    desc: "Carport cor beton untuk 1 mobil dan motor, dilengkapi halaman depan serta ruang terbuka belakang untuk pengembangan.",
+  },
 ];
 
 export const COMMUTE_DESTINATIONS = [
   {
     time: "1 Menit",
-    name: "Bundaran Barelang",
-    desc: "Simpang jalan protokol utama",
-    icon: "roundabout_right",
-    badgeColor: "bg-primary"
+    name: "Bundaran Simpang Barelang",
+    desc: "Akses langsung ke simpang utama",
+    icon: "compass",
+    badgeColor: "bg-primary",
   },
   {
     time: "2 Menit",
     name: "Top 100 Tembesi",
-    desc: "Supermarket, foodcourt & bioskop",
-    icon: "shopping_cart",
-    badgeColor: "bg-primary"
+    desc: "Supermarket, kuliner & hiburan",
+    icon: "shopping",
+    badgeColor: "bg-primary",
   },
   {
     time: "2 Menit",
     name: "Univ. Putera Batam",
-    desc: "Pusat pendidikan tinggi favorit",
-    icon: "school",
-    badgeColor: "bg-primary"
+    desc: "Kampus pendidikan tinggi",
+    icon: "graduation",
+    badgeColor: "bg-primary",
   },
   {
     time: "2 Menit",
     name: "Pasar SP Plaza",
-    desc: "Sentra belanja, pasar basah & niaga",
-    icon: "storefront",
-    badgeColor: "bg-primary"
+    desc: "Pasar basah & area niaga",
+    icon: "store",
+    badgeColor: "bg-primary",
   },
   {
     time: "2 Menit",
     name: "RS Awal Bros Batu Aji",
-    desc: "Layanan medis terpadu & IGD 24 jam",
-    icon: "local_hospital",
-    badgeColor: "bg-primary"
+    desc: "Layanan medis & IGD 24 jam",
+    icon: "hospital",
+    badgeColor: "bg-primary",
   },
   {
     time: "5 Menit",
     name: "Jembatan Barelang",
-    desc: "Ikon pariwisata kebanggaan Batam",
-    icon: "tour",
-    badgeColor: "bg-secondary"
-  }
+    desc: "Akses wisata & Trans Barelang",
+    icon: "landmark",
+    badgeColor: "bg-secondary",
+  },
 ];
+
+export const IMAGES = {
+  facadeHighlight: {
+    src: "/images/facade-highlight.webp",
+    width: 720,
+    height: 1281,
+    alt: "Fasad depan rumah Buana Bukit Permata Tipe 36+(45)/72 Tembesi Batam",
+  },
+  facadeAngle: {
+    src: "/images/facade-angle.webp",
+    width: 720,
+    height: 1281,
+    alt: "Perspektif sudut rumah Buana Bukit Permata Tipe 36+(45)/72 Cipta Group",
+  },
+  typeSpecs: {
+    src: "/images/type36-72-specs.webp",
+    width: 720,
+    height: 1281,
+    alt: "4 sudut pandang rumah Buana Bukit Permata Tipe 36+(45)/72 Blok Ruby",
+  },
+  denahLokasi: {
+    src: "/images/denah-lokasi.webp",
+    width: 719,
+    height: 1280,
+    alt: "Denah lokasi Buana Bukit Permata dekat Simpang Barelang Tembesi Batam",
+  },
+  flyerAkses: {
+    src: "/images/flyer-akses.webp",
+    width: 719,
+    height: 1280,
+    alt: "Peta waktu tempuh 1 sampai 5 menit dari Buana Bukit Permata Tembesi",
+  },
+  rbaGate: {
+    src: "/images/taman-bermain-gate.webp",
+    width: 1080,
+    height: 810,
+    alt: "Gerbang Ruang Bermain Anak (RBA) Buana Bukit Permata Tembesi Batam",
+  },
+  rbaArena: {
+    src: "/images/taman-bermain-arena.webp",
+    width: 1080,
+    height: 810,
+    alt: "Area wahana Ruang Bermain Anak di dalam perumahan Buana Bukit Permata",
+  },
+};
 
 export const GALLERY_ITEMS = [
   {
     id: "facade-1",
     category: "facade",
     title: "Fasad Depan Minimalis Tropis",
-    desc: "Tampilan modern Type 36+(45)/72 dengan aksen batu alam, carport, dan taman hijau.",
-    src: "/images/facade-highlight.png",
-    type: "image"
+    desc: "Tampilan depan Tipe 36+(45)/72 dengan aksen dinding vertikal, carport, dan taman.",
+    ...IMAGES.facadeHighlight,
+    type: "image",
   },
   {
     id: "facade-2",
     category: "facade",
-    title: "Perspektif Sudut Elegan",
-    desc: "Sudut pandang arsitektural menghadap fasad hunian dengan pencahayaan alami optimal.",
-    src: "/images/facade-angle.png",
-    type: "image"
+    title: "Perspektif Sudut Unit",
+    desc: "Sudut pandang arsitektural menghadap fasad rumah Tipe 36+(45)/72.",
+    ...IMAGES.facadeAngle,
+    type: "image",
   },
   {
     id: "specs-grid",
     category: "facade",
-    title: "4 Sudut Pandang Unit Type 36+(45)",
-    desc: "Detail tampak depan, samping, dan sudut perumahan Buana Bukit Permata.",
-    src: "/images/type36-72-specs.png",
-    type: "image"
+    title: "4 Sudut Pandang Tipe 36+(45)",
+    desc: "Detail tampak depan dan samping deretan unit Buana Bukit Permata.",
+    ...IMAGES.typeSpecs,
+    type: "image",
   },
   {
     id: "map-denah",
     category: "location",
     title: "Denah Lokasi & Akses Kawasan",
-    desc: "Skema jaringan jalan diapit Jl. Trans Barelang dan Jl. Letjen Suprapto Tembesi.",
-    src: "/images/denah-lokasi.png",
-    type: "image"
+    desc: "Skema jalan antara Jl. Trans Barelang dan Jl. Letjen Suprapto, Tembesi.",
+    ...IMAGES.denahLokasi,
+    type: "image",
   },
   {
     id: "flyer-akses",
     category: "location",
-    title: "Brosur Aksesibilitas 1-5 Menit",
-    desc: "Ringkasan fasilitas publik sekeliling kawasan perumahan Buana Bukit Permata.",
-    src: "/images/flyer-akses.png",
-    type: "image"
+    title: "Materi Akses 1-5 Menit",
+    desc: "Ringkasan titik fasilitas umum di sekitar Buana Bukit Permata.",
+    ...IMAGES.flyerAkses,
+    type: "image",
   },
   {
     id: "rba-gate",
     category: "facility",
     title: "Gerbang Ruang Bermain Anak (RBA)",
-    desc: "Fasilitas riil yang sudah terbangun di Buana Bukit Permata untuk keceriaan anak.",
-    src: "/images/taman-bermain-gate.jpg",
-    type: "image"
+    desc: "Foto aktual gerbang Ruang Bermain Anak di kawasan Buana Bukit Permata.",
+    ...IMAGES.rbaGate,
+    type: "image",
   },
   {
     id: "rba-arena",
     category: "facility",
-    title: "Wahana Bermain & Santai Keluarga",
-    desc: "Perosotan, ayunan, dan area terbuka ramah anak di dalam lingkungan perumahan.",
-    src: "/images/taman-bermain-arena.jpg",
-    type: "image"
+    title: "Area Bermain Anak & Ruang Terbuka",
+    desc: "Perosotan, ayunan, dan halaman bermain di lingkungan perumahan.",
+    ...IMAGES.rbaArena,
+    type: "image",
   },
   {
     id: "video-1",
     category: "video",
     title: "Video 1 — View Kota",
-    desc: "Panorama lanskap kota Batam yang memukau dari ketinggian bukit kawasan Buana Bukit Permata.",
+    desc: "Pemandangan lanskap kota Batam dari ketinggian bukit kawasan Buana Bukit Permata.",
     src: "/videos/video-progress-1.mp4",
-    type: "video"
+    type: "video",
   },
   {
     id: "video-2",
     category: "video",
     title: "Video 2 — View Laut",
-    desc: "Panorama keindahan laut lepas dan hembusan angin segar perbukitan di kawasan Buana Bukit Permata.",
+    desc: "Pemandangan laut dari area perbukitan kawasan Buana Bukit Permata.",
     src: "/videos/video-progress-2.mp4",
-    type: "video"
-  }
+    type: "video",
+  },
 ];
+
+// Single source of truth for BOTH FAQSection UI AND FAQPage JSON-LD schema
+export const FAQS = [
+  {
+    q: "Berapa harga rumah di Buana Bukit Permata Tembesi Batam?",
+    a: "Berdasarkan daftar harga Blok Ruby periode Oktober 2026 dari Cipta Group (PT Buana Cipta Propertindo), harga Tipe 36+(45)/72 Standar adalah Rp 408.000.000 (booking fee Rp 5.000.000, sisa Rp 403.000.000). Tersedia juga varian Hook LT 96 m² seharga Rp 506.000.000 dan Hook LT 115,2 m² seharga Rp 534.500.000. Semua tipe menggunakan booking fee Rp 5.000.000.",
+  },
+  {
+    q: "Bagaimana skema pembayaran cash bertahap 60x?",
+    a: "Skema cash bertahap memungkinkan pembeli mencicil langsung ke pengembang hingga 60 kali (5 tahun) tanpa perbankan dan tanpa BI checking. Untuk Tipe 36+(45)/72 Standar (Rp 408.000.000) dengan booking fee Rp 5.000.000, sisa Rp 403.000.000 dicicil flat Rp 6.716.667/bulan selama 60 bulan. Varian Hook 96 m² Rp 8.350.000/bulan dan Hook 115,2 m² Rp 8.825.000/bulan. Pada skema cash bertahap, tidak ada free surat-surat sehingga biaya surat ditanggung pembeli.",
+  },
+  {
+    q: "Apa saja promo untuk pengajuan KPR indent?",
+    a: "Untuk skema KPR indent/ekspress, pembeli mendapatkan diskon 10% dari harga jual (sesuai tabel pengembang: potongan Rp 40.300.000 pada Tipe 36+(45)/72 Standar, Rp 50.100.000 pada Hook 96 m², dan Rp 52.950.000 pada Hook 115,2 m²), serta free AJB, free SHGB, free BPHTB, dan free biaya akad kredit. Ilustrasi cicilan KPR 15 tahun bunga 7,5% untuk tipe standar Rp 3.443.268/bulan (suku bunga mengikuti ketentuan bank).",
+  },
+  {
+    q: "Bagaimana status legalitas lahan, SHGB, PBG, dan UWTO di Buana Bukit Permata?",
+    a: "Di Kota Batam, status lahan perumahan umumnya berupa Hak Guna Bangunan (HGB) di atas Hak Pengelolaan Lahan (HPL) BP Batam dengan kewajiban perpanjangan Uang Wajib Tahunan Otorita (UWTO) sesuai ketentuan BP Batam. Pada dokumen penawaran proyek Buana Bukit Permata tercantum SHGB dan perizinan PBG/IMB. Untuk memastikan detail masa berlaku UWTO kavling yang Anda pilih serta progres pemecahan sertifikat terbaru, silakan minta verifikasi dokumen langsung melalui Frans Rumah Batam atau saat kunjungan ke kantor pemasaran PT Buana Cipta Propertindo.",
+  },
+  {
+    q: "Di mana lokasi Buana Bukit Permata dan berapa waktu tempuh ke titik utama?",
+    a: "Proyek berlokasi di Kompleks Buana Bukit Permata, Jl. Trans Barelang / Jl. Letjen Suprapto, Tembesi, Sagulung, Batam 29439. Estimasi waktu tempuh: sekitar 1 menit ke Bundaran Simpang Barelang, 2 menit ke Top 100 Tembesi, 2 menit ke Pasar SP Plaza, 2 menit ke Universitas Putera Batam, 2 menit ke RS Awal Bros Batu Aji, 5 menit ke Jembatan Barelang, dan 5 menit ke Kawasan Industri Batindo Mukakuning.",
+  },
+  {
+    q: "Kapan jadwal serah terima bangunan (STB) unit?",
+    a: "Sesuai daftar harga Blok Ruby periode Oktober 2026 dari PT Buana Cipta Propertindo, jadwal serah terima bangunan (STB) adalah Oktober 2028.",
+  },
+  {
+    q: "Fasilitas apa saja yang tersedia di dalam perumahan?",
+    a: "Buana Bukit Permata dilengkapi Ruang Bermain Anak (RBA) yang sudah terbangun, akses gerbang satu pintu (one gate system) dengan pos keamanan, jalan cor beton lingkungan, sistem drainase mengikuti kontur bukit, serta dekat sarana ibadah di sekitar kawasan.",
+  },
+  {
+    q: "Bagaimana cara menjadwalkan survey lokasi dan memilih kavling?",
+    a: "Proyek dipasarkan oleh Frans Rumah Batam, konsultan properti. Anda dapat menghubungi WhatsApp 0823-9105-9216 untuk mengatur jadwal survey lokasi setiap hari pukul 08:30 - 18:00 WIB sekaligus mengecek ketersediaan kavling Blok Ruby dengan arah view kota atau view laut.",
+  },
+];
+
+export const formatIDR = (num) => {
+  return "Rp " + Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+};

@@ -3,77 +3,47 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.buanabukitpermata.web.id/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://www.buanabukitpermata.web.id/images/facade-highlight.png</image:loc>
-      <image:title>Fasad Depan Rumah Buana Bukit Permata Type 36+ 72 Cipta Group Batam</image:title>
-      <image:caption>Perumahan Buana Bukit Permata Tembesi Batu Aji Batam</image:caption>
+      <image:loc>https://www.buanabukitpermata.web.id/images/facade-highlight.webp</image:loc>
+      <image:title>Fasad depan rumah Buana Bukit Permata Tipe 36+(45)/72 Tembesi Batam</image:title>
+      <image:caption>Perumahan Buana Bukit Permata Blok Ruby, Tembesi, Sagulung, Batam</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://www.buanabukitpermata.web.id/images/type36-72-specs.png</image:loc>
-      <image:title>Spesifikasi dan Denah 4 Sudut Pandang Buana Bukit Permata</image:title>
+      <image:loc>https://www.buanabukitpermata.web.id/images/type36-72-specs.webp</image:loc>
+      <image:title>4 sudut pandang rumah Buana Bukit Permata Tipe 36+(45)/72</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.buanabukitpermata.web.id/images/denah-lokasi.png</image:loc>
-      <image:title>Denah Lokasi Akses Buana Bukit Permata Tembesi Barelang</image:title>
+      <image:loc>https://www.buanabukitpermata.web.id/images/denah-lokasi.webp</image:loc>
+      <image:title>Denah lokasi Buana Bukit Permata dekat Simpang Barelang Tembesi</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.buanabukitpermata.web.id/images/taman-bermain-gate.jpg</image:loc>
-      <image:title>Gerbang Ruang Bermain Anak RBA Buana Bukit Permata</image:title>
+      <image:loc>https://www.buanabukitpermata.web.id/images/taman-bermain-gate.webp</image:loc>
+      <image:title>Gerbang Ruang Bermain Anak (RBA) Buana Bukit Permata</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.buanabukitpermata.web.id/images/taman-bermain-arena.jpg</image:loc>
-      <image:title>Wahana Arena Bermain Anak Buana Bukit Permata</image:title>
+      <image:loc>https://www.buanabukitpermata.web.id/images/taman-bermain-arena.webp</image:loc>
+      <image:title>Area Ruang Bermain Anak Buana Bukit Permata</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://www.buanabukitpermata.web.id/#daftar-harga</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://www.buanabukitpermata.web.id/tipe-36-72/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.buanabukitpermata.web.id/#spesifikasi-unit</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://www.buanabukitpermata.web.id/#lokasi-akses</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.buanabukitpermata.web.id/#kpr-simulator</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://www.buanabukitpermata.web.id/simulasi-cash-bertahap/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.buanabukitpermata.web.id/#video-progress</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://www.buanabukitpermata.web.id/lokasi-tembesi-simpang-barelang/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.buanabukitpermata.web.id/#fasilitas</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.buanabukitpermata.web.id/#faq</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.buanabukitpermata.web.id/#kontak-booking</loc>
-    <lastmod>2026-11-02</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 </urlset>

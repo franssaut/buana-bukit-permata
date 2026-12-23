@@ -1,66 +1,56 @@
 import React, { useState, useMemo } from 'react';
-import { MARKETING_INFO, OFFICIAL_PRICELIST, PROMO_DETAILS } from '../data/propertyData';
-import { Calculator, Percent, Award, Headphones, Send, Sparkles, CheckCircle2, WalletCards, Building2, Tag } from 'lucide-react';
+import { MARKETING_INFO, PRICELIST_UNITS, formatIDR } from '../data/propertyData';
+import { Calculator, Award, Send, WalletCards, Building2, Tag, ArrowRight } from 'lucide-react';
 
-export default function KprCalculator() {
+export default function KprCalculator({ defaultMode = 'cash_bertahap', showDetailLink = true }) {
   const [selectedUnitIndex, setSelectedUnitIndex] = useState(0);
-  const [calcMode, setCalcMode] = useState('cash_bertahap'); // 'cash_bertahap' or 'kpr_bank'
+  const [calcMode, setCalcMode] = useState(defaultMode);
   const [cashBertahapMonths, setCashBertahapMonths] = useState(60);
   const [kprTenorYears, setKprTenorYears] = useState(15);
 
-  const currentUnit = OFFICIAL_PRICELIST[selectedUnitIndex];
+  const currentUnit = PRICELIST_UNITS[selectedUnitIndex];
 
-  // Format IDR helper
-  const formatIDR = (num) => {
-    return 'Rp ' + Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  };
-
-  // Calculations exactly matching official Cipta Group Pricelist
   const { monthlyPayment, subLabel } = useMemo(() => {
     if (calcMode === 'cash_bertahap') {
       if (cashBertahapMonths === 60) {
-        // Exact match with official pricelist: (Price - 5,000,000) / 60
         return {
           monthlyPayment: currentUnit.cashBertahap60x,
-          subLabel: `Cicilan Flat 60x (Booking Fee Rp 5 Jt)`
-        };
-      } else {
-        const remaining = currentUnit.price - currentUnit.bookingFee;
-        const payment = remaining / cashBertahapMonths;
-        return {
-          monthlyPayment: payment,
-          subLabel: `Cicilan Flat ${cashBertahapMonths}x (Booking Fee Rp 5 Jt)`
+          subLabel: `Sisa ${formatIDR(currentUnit.remainingAfterBooking)} setelah booking fee ${formatIDR(currentUnit.bookingFee)}, dibagi 60x flat.`,
         };
       }
+      const payment = currentUnit.remainingAfterBooking / cashBertahapMonths;
+      return {
+        monthlyPayment: payment,
+        subLabel: `Sisa ${formatIDR(currentUnit.remainingAfterBooking)} setelah booking fee ${formatIDR(currentUnit.bookingFee)}, dibagi ${cashBertahapMonths}x flat.`,
+      };
     } else {
-      // KPR Bank
       if (kprTenorYears === 15) {
         return {
           monthlyPayment: currentUnit.kprInstallments.year15,
-          subLabel: `Nilai KPR: ${formatIDR(currentUnit.kprValue)} (Diskon 10%: ${formatIDR(currentUnit.discountKpr)})`
-        };
-      } else if (kprTenorYears === 10) {
-        return {
-          monthlyPayment: currentUnit.kprInstallments.year10,
-          subLabel: `Nilai KPR: ${formatIDR(currentUnit.kprValue)} (Diskon 10%: ${formatIDR(currentUnit.discountKpr)})`
-        };
-      } else if (kprTenorYears === 5) {
-        return {
-          monthlyPayment: currentUnit.kprInstallments.year5,
-          subLabel: `Nilai KPR: ${formatIDR(currentUnit.kprValue)} (Diskon 10%: ${formatIDR(currentUnit.discountKpr)})`
-        };
-      } else {
-        // 20 or 25 years fallback
-        const monthlyRate = 0.075 / 12;
-        const totalMonths = kprTenorYears * 12;
-        const payment =
-          (currentUnit.kprValue * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
-          (Math.pow(1 + monthlyRate, totalMonths) - 1);
-        return {
-          monthlyPayment: payment,
-          subLabel: `Nilai KPR: ${formatIDR(currentUnit.kprValue)}`
+          subLabel: `Nilai KPR: ${formatIDR(currentUnit.kprValue)} (diskon 10%: ${formatIDR(currentUnit.discountKpr)}, simulasi bunga 7,5%/thn).`,
         };
       }
+      if (kprTenorYears === 10) {
+        return {
+          monthlyPayment: currentUnit.kprInstallments.year10,
+          subLabel: `Nilai KPR: ${formatIDR(currentUnit.kprValue)} (diskon 10%: ${formatIDR(currentUnit.discountKpr)}, simulasi bunga 7,5%/thn).`,
+        };
+      }
+      if (kprTenorYears === 5) {
+        return {
+          monthlyPayment: currentUnit.kprInstallments.year5,
+          subLabel: `Nilai KPR: ${formatIDR(currentUnit.kprValue)} (diskon 10%: ${formatIDR(currentUnit.discountKpr)}, simulasi bunga 7,5%/thn).`,
+        };
+      }
+      const monthlyRate = 0.075 / 12;
+      const totalMonths = kprTenorYears * 12;
+      const payment =
+        (currentUnit.kprValue * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
+        (Math.pow(1 + monthlyRate, totalMonths) - 1);
+      return {
+        monthlyPayment: payment,
+        subLabel: `Nilai KPR: ${formatIDR(currentUnit.kprValue)} (estimasi bunga 7,5%/thn, mengikuti ketentuan bank).`,
+      };
     }
   }, [calcMode, currentUnit, cashBertahapMonths, kprTenorYears]);
 
@@ -69,7 +59,7 @@ export default function KprCalculator() {
     { label: "24x (2 Thn)", months: 24 },
     { label: "36x (3 Thn)", months: 36 },
     { label: "48x (4 Thn)", months: 48 },
-    { label: "60x (5 Thn)", months: 60, popular: true }
+    { label: "60x (5 Thn)", months: 60, popular: true },
   ];
 
   const kprTenorOptions = [5, 10, 15, 20];
@@ -77,11 +67,11 @@ export default function KprCalculator() {
   const handleWhatsAppConsult = () => {
     let message = '';
     if (calcMode === 'cash_bertahap') {
-      message = `Halo Frans (Marketing Buana Bukit Permata),%0A%0ASaya tertarik dengan skema *CASH BERTAHAP ${cashBertahapMonths}x (Developer)*:%0A- Tipe Unit: ${currentUnit.type} (${currentUnit.block})%0A- Harga Jual: ${formatIDR(currentUnit.price)}%0A- Booking Fee: ${formatIDR(currentUnit.bookingFee)}%0A- Estimasi Cicilan: ${formatIDR(monthlyPayment)} /bulan (Flat ${cashBertahapMonths}x)%0A%0AMohon informasi nomor kavling yang siap dibooking.`;
+      message = `Halo Frans, saya tertarik dengan skema CASH BERTAHAP ${cashBertahapMonths}x Buana Bukit Permata:%0A- Tipe Unit: ${encodeURIComponent(currentUnit.type)} (${encodeURIComponent(currentUnit.block)})%0A- Harga Jual: ${formatIDR(currentUnit.price)}%0A- Booking Fee: ${formatIDR(currentUnit.bookingFee)}%0A- Sisa: ${formatIDR(currentUnit.remainingAfterBooking)}%0A- Cicilan: ${formatIDR(monthlyPayment)} /bulan (${cashBertahapMonths}x flat)%0A%0AMohon informasi nomor kavling yang tersedia.`;
     } else {
-      message = `Halo Frans (Marketing Buana Bukit Permata),%0A%0ASaya ingin konsultasi simulasi *KPR BANK INDENT*:%0A- Tipe Unit: ${currentUnit.type} (${currentUnit.block})%0A- Harga Jual: ${formatIDR(currentUnit.price)}%0A- Diskon 10%: ${formatIDR(currentUnit.discountKpr)}%0A- Nilai KPR: ${formatIDR(currentUnit.kprValue)}%0A- Tenor KPR: ${kprTenorYears} Tahun%0A- Estimasi Angsuran: ${formatIDR(monthlyPayment)} /bulan%0A%0AMohon info ketersediaan unit dan bank rekanan.`;
+      message = `Halo Frans, saya ingin konsultasi simulasi KPR INDENT Buana Bukit Permata:%0A- Tipe Unit: ${encodeURIComponent(currentUnit.type)} (${encodeURIComponent(currentUnit.block)})%0A- Harga Jual: ${formatIDR(currentUnit.price)}%0A- Diskon 10%: ${formatIDR(currentUnit.discountKpr)}%0A- Nilai KPR: ${formatIDR(currentUnit.kprValue)}%0A- Tenor: ${kprTenorYears} Tahun%0A- Estimasi Angsuran: ${formatIDR(monthlyPayment)} /bulan%0A%0AMohon info ketersediaan unit dan bank rekanan.`;
     }
-    window.open(`${MARKETING_INFO.waLink}?text=${message}`, '_blank');
+    window.open(`${MARKETING_INFO.waLink}?text=${message}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -93,88 +83,97 @@ export default function KprCalculator() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Official Promo Package Column */}
+          {/* Left: Summary Column */}
           <div className="lg:col-span-5 space-y-6">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold uppercase tracking-wider shadow-sm">
-              <Sparkles className="w-3.5 h-3.5 text-secondary-fixed-variant" />
-              Promo Pricelist Resmi Cipta Group
+              <Calculator className="w-3.5 h-3.5 text-secondary-fixed-variant" aria-hidden="true" />
+              Blok Ruby • STB Oktober 2028
             </span>
             <div className="space-y-3">
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                Harga Resmi Mulai Rp 408 Juta
+                Harga Mulai Rp 408.000.000
               </h2>
               <p className="text-sm sm:text-base text-on-primary-container leading-relaxed">
-                Kemudahan kepemilikan unit di <strong>Buana Bukit Permata Tembesi</strong> dengan skema cicilan
-                langsung ke <strong>Developer hingga 60x (Rp 6,7 Jutaan/bln)</strong> atau fasilitas KPR Bank dengan banjir promo bebas biaya.
+                Pilih skema cicilan langsung ke pengembang hingga <strong>60x (Rp 6.716.667/bulan)</strong> tanpa BI
+                checking atau pengajuan KPR indent dengan diskon 10% dari harga jual.
               </p>
             </div>
 
             <div className="space-y-3 pt-2">
               <div className="flex items-center gap-3.5 bg-secondary-container/20 p-3.5 rounded-2xl backdrop-blur-sm border border-secondary-fixed/40">
                 <div className="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                  <WalletCards className="w-5 h-5 text-secondary-fixed-variant" />
+                  <WalletCards className="w-5 h-5 text-secondary-fixed-variant" aria-hidden="true" />
                 </div>
                 <div>
                   <span className="font-bold text-sm text-secondary-fixed block">
                     Cash Bertahap 60x: Rp 6.716.667 /bln
                   </span>
                   <span className="text-xs text-on-primary-container">
-                    Booking fee Rp 5 Jt • Tanpa BI checking • Flat 5 tahun langsung developer
+                    Booking Rp 5.000.000 • Sisa Rp 403.000.000 • Flat 5 tahun
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-3.5 bg-white/10 p-3.5 rounded-2xl backdrop-blur-sm border border-white/10">
                 <div className="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                  <Tag className="w-5 h-5 text-secondary-fixed-variant" />
+                  <Tag className="w-5 h-5 text-secondary-fixed-variant" aria-hidden="true" />
                 </div>
                 <div>
                   <span className="font-bold text-sm text-secondary-fixed block">
                     Diskon 10% KPR Indent
                   </span>
                   <span className="text-xs text-on-primary-container">
-                    Potongan harga hingga Rp 53,4 Juta langsung dari harga jual
+                    Potongan Rp 40.300.000 – Rp 52.950.000 sesuai tipe unit
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-3.5 bg-white/10 p-3.5 rounded-2xl backdrop-blur-sm border border-white/10">
                 <div className="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                  <Award className="w-5 h-5 text-secondary-fixed-variant" />
+                  <Award className="w-5 h-5 text-secondary-fixed-variant" aria-hidden="true" />
                 </div>
                 <div>
                   <span className="font-bold text-sm text-secondary-fixed block">
-                    Bebas Biaya Surat-Surat & Akad
+                    Free Surat-Surat (Khusus KPR Indent)
                   </span>
                   <span className="text-xs text-on-primary-container">
-                    Free AJB, Free SHGB, Free BPHTB & Free Biaya Akad Kredit
+                    Free AJB, SHGB, BPHTB &amp; biaya akad kredit
                   </span>
                 </div>
               </div>
             </div>
+
+            {showDetailLink && (
+              <a
+                href="/simulasi-cash-bertahap/"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-secondary-fixed hover:underline pt-1"
+              >
+                <span>Buka halaman penuh Simulasi Cash Bertahap 60x</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            )}
           </div>
 
-          {/* Right: Interactive Pricelist Simulator Card */}
+          {/* Right: Interactive Simulator Card */}
           <div className="lg:col-span-7 bg-surface-container-lowest text-on-surface rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-surface-variant/40">
-            {/* Unit Selector */}
             <div className="space-y-4 pb-5 border-b border-surface-variant/40">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="font-extrabold text-xl sm:text-2xl text-primary">
-                    Simulasi Harga & Angsuran Resmi
+                    Simulasi Harga &amp; Angsuran
                   </h3>
                   <p className="text-xs sm:text-sm text-on-surface-variant mt-0.5">
-                    Pilih tipe unit kavling Blok Ruby di Buana Bukit Permata
+                    Pilih tipe unit kavling Blok Ruby Buana Bukit Permata
                   </p>
                 </div>
                 <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
-                  <Calculator className="w-6 h-6" />
+                  <Calculator className="w-6 h-6" aria-hidden="true" />
                 </div>
               </div>
 
               {/* 3 Unit Selection Pills */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                {OFFICIAL_PRICELIST.map((unit, idx) => (
+                {PRICELIST_UNITS.map((unit, idx) => (
                   <button
                     key={unit.id}
                     type="button"
@@ -209,7 +208,7 @@ export default function KprCalculator() {
                       : 'text-on-surface hover:text-primary'
                   }`}
                 >
-                  <WalletCards className="w-4 h-4" />
+                  <WalletCards className="w-4 h-4" aria-hidden="true" />
                   <span>Cash Bertahap s/d 60x</span>
                 </button>
                 <button
@@ -221,7 +220,7 @@ export default function KprCalculator() {
                       : 'text-on-surface hover:text-primary'
                   }`}
                 >
-                  <Building2 className="w-4 h-4" />
+                  <Building2 className="w-4 h-4" aria-hidden="true" />
                   <span>KPR Bank Indent</span>
                 </button>
               </div>
@@ -239,8 +238,8 @@ export default function KprCalculator() {
                   <strong className="text-xs sm:text-sm text-secondary font-extrabold">{formatIDR(currentUnit.bookingFee)}</strong>
                 </div>
                 <div>
-                  <span className="text-[10px] text-on-surface-variant uppercase font-bold block">Diskon 10% KPR</span>
-                  <strong className="text-xs sm:text-sm text-secondary font-extrabold">{formatIDR(currentUnit.discountKpr)}</strong>
+                  <span className="text-[10px] text-on-surface-variant uppercase font-bold block">Sisa Pokok</span>
+                  <strong className="text-xs sm:text-sm text-primary font-extrabold">{formatIDR(currentUnit.remainingAfterBooking)}</strong>
                 </div>
                 <div>
                   <span className="text-[10px] text-on-surface-variant uppercase font-bold block">Nilai KPR</span>
@@ -251,12 +250,12 @@ export default function KprCalculator() {
               {/* Tenor Selector */}
               {calcMode === 'cash_bertahap' ? (
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <label className="text-xs sm:text-sm font-semibold text-on-surface-variant block">
-                      Jangka Waktu Cicilan Cash Bertahap
+                      Tenor Cicilan Cash Bertahap
                     </label>
                     <span className="text-[11px] font-bold text-secondary bg-secondary-container/40 px-2.5 py-0.5 rounded-full">
-                      Pricelist Resmi: 60x (5 Tahun)
+                      Sesuai tabel: 60x (5 Tahun)
                     </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -272,23 +271,18 @@ export default function KprCalculator() {
                         }`}
                       >
                         {opt.label}
-                        {opt.popular && (
-                          <span className="absolute -top-1.5 -right-1 px-1.5 py-0.2 bg-error text-white text-[8px] font-extrabold rounded-full">
-                            TOP
-                          </span>
-                        )}
                       </button>
                     ))}
                   </div>
                 </div>
               ) : (
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <label className="text-xs sm:text-sm font-semibold text-on-surface-variant block">
-                      Jangka Waktu KPR Bank (Asumsi 7.5%)
+                      Tenor KPR Bank (Simulasi 7,5%/thn)
                     </label>
                     <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full">
-                      Sesuai Tabel Pricelist
+                      Sesuai Tabel Harga
                     </span>
                   </div>
                   <div className="grid grid-cols-4 gap-2">
@@ -314,8 +308,8 @@ export default function KprCalculator() {
               <div className="p-5 rounded-2xl bg-surface-container text-center space-y-1.5 border border-surface-variant/50">
                 <span className="text-[11px] uppercase tracking-wider text-on-surface-variant font-extrabold block">
                   {calcMode === 'cash_bertahap'
-                    ? `Angsuran Cash Bertahap (${cashBertahapMonths}x Flat)`
-                    : `Angsuran KPR Bank (${kprTenorYears} Tahun)`}
+                    ? `Cicilan Cash Bertahap (${cashBertahapMonths}x Flat)`
+                    : `Simulasi Cicilan KPR Bank (${kprTenorYears} Tahun)`}
                 </span>
                 <div className="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">
                   {formatIDR(monthlyPayment)}{' '}
@@ -332,11 +326,11 @@ export default function KprCalculator() {
                 onClick={handleWhatsAppConsult}
                 className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full bg-secondary-container text-on-secondary-container hover:bg-secondary hover:text-white font-extrabold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all"
               >
-                <Send className="w-4 h-4" />
+                <Send className="w-4 h-4" aria-hidden="true" />
                 <span>
                   {calcMode === 'cash_bertahap'
-                    ? `Booking Cash Bertahap ${cashBertahapMonths}x (${currentUnit.typeShort})`
-                    : `Booking KPR Indent (${currentUnit.typeShort}) via WhatsApp`}
+                    ? `Kirim Simulasi Cash Bertahap ${cashBertahapMonths}x ke WA Frans`
+                    : `Kirim Simulasi KPR Indent ke WA Frans`}
                 </span>
               </button>
             </div>
